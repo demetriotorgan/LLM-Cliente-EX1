@@ -1,0 +1,129 @@
+/* ==========================================================
+   Cliente Universal para LLMs
+   Fase 01 - Estilos Iniciais
+   ========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+main {
+    width: 100%;
+    max-width: 900px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1f2937;
+}
+
+#chat {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    margin-top: 20px;
+}
+
+label:first-child {
+    margin-top: 0;
+}
+
+textarea {
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+
+    padding: 12px;
+
+    font-size: 16px;
+    font-family: inherit;
+
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+
+    outline: none;
+
+    transition: border-color .2s;
+}
+
+textarea:focus {
+    border-color: #2563eb;
+}
+
+button {
+    margin-top: 20px;
+
+    padding: 12px 22px;
+
+    background: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: background .2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+hr {
+    margin: 30px 0;
+    border: none;
+    border-top: 1px solid #e5e7eb;
+}
+
+#response {
+
+    min-height: 220px;
+
+    padding: 15px;
+
+    background: #f9fafb;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 6px;
+
+    white-space: pre-wrap;
+
+    line-height: 1.6;
+}
+
+/* -------Cursor------- */
+.generating::after {
+    content: "▋";
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    50% {
+        opacity: 0;
+    }
+
+}
