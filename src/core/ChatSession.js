@@ -1,5 +1,5 @@
-export class ChatSession{
-    constructor(provider){
+export class ChatSession {
+    constructor(provider) {
         console.log('Nova sessão criada');
         this.provider = provider;
     }
@@ -10,7 +10,7 @@ export class ChatSession{
 
     async *streamMessage(message) {
 
-    yield* this.provider.streamMessage(message);
+        yield* this.provider.streamMessage(message);
 
-}
+    }
 }
