@@ -13,6 +13,8 @@ const provider = new GeminiProvider(CONFIG.GEMINI_API_KEY);
 // provider.listModels();
 
 const session = new ChatSession(provider);
+session.getConfig().temperature = 0.3;
+session.getConfig().topK = 10;
 
 const button = document.querySelector('#sendButton');
 const input = document.querySelector('#prompt');

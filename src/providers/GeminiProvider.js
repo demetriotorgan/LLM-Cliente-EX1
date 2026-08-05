@@ -1,3 +1,5 @@
+
+import { toGeminiGenerationConfig } from "./adapters/generateConfig.js";
 import { LLMProvider } from "./LLMProvider.js";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
@@ -11,7 +13,7 @@ export class GeminiProvider extends LLMProvider {
         });
     }
 
-    async sendMessage(message) {
+    async sendMessage(message, config) {
         try {
             const result = await this.model.generateContent(message);
             return result.response.text();
@@ -21,11 +23,25 @@ export class GeminiProvider extends LLMProvider {
             console.error(error.stack);
             throw error;
         }
-    };
+    };    
 
-    async *streamMessage(message){
+    async *streamMessage(message, config){
+        const generationConfig = toGeminiGenerationConfig(config);        
+        console.log('Configuração recebida no GeminiProvider:', config);
         const result =
-            await this.model.generateContentStream(message);
+            await this.model.generateContentStream({
+                contents:[
+                    {
+                        role: "user",
+                        parts:[
+                            {
+                                text: message,
+                            }
+                        ]
+                    }
+                ],
+                generationConfig
+            });
             for await (const chunk of result.stream){
                 yield chunk.text();
             }
