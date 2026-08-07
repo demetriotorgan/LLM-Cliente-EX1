@@ -3,6 +3,7 @@ import { ChatSession } from "./core/ChatSession.js";
 import { GeminiProvider } from "./providers/GeminiProvider.js";
 import { MockProvider } from "./providers/MockProvider.js";
 import { ChatUI } from "./ui/ChatUI.js";
+import { ParameterPanel } from "./ui/ParameterPanel.js";
 import { setGenerating, updateUI } from "./utils/updateUI.js";
 
 
@@ -13,8 +14,17 @@ const provider = new GeminiProvider(CONFIG.GEMINI_API_KEY);
 // provider.listModels();
 
 const session = new ChatSession(provider);
-session.getConfig().temperature = 0.3;
-session.getConfig().topK = 10;
+
+//1.Pega a config da sessão e atualiza os parametros de geração
+const config = session.getConfig();
+config.temperature = 0.5;
+//2.Cria  painel e passa a config para ele, para que o painel possa atualizar a config quando o usuario mexer nos sliders
+const painelContainer = document.querySelector('#parameterPanel');
+new ParameterPanel(config, painelContainer);
+
+//3.Ajuste inicial da temperatura
+
+
 
 const button = document.querySelector('#sendButton');
 const input = document.querySelector('#prompt');
