@@ -29,6 +29,13 @@ export class ParameterPanel {
             </div>
 
             <div class="param-group">
+                <label for="maxTokens">Max-Tokens: <span id="maxTokensValue">${this.config.maxTokens}</span></label>
+                <input type="range" id="maxTokens" min="0" max=${this.config.maxTokens} step="10" value="${this.config.maxTokens}">
+                <small>   Define o número máximo de tokens que o modelo pode gerar.</small>
+            </div>
+
+
+            <div class="param-group">
                 <label for="systemPrompt">System Prompt</label>
                 <textarea id="systemPrompt" rows="3">${this.config.systemPrompt}</textarea>
             </div>
@@ -41,6 +48,7 @@ export class ParameterPanel {
         const topKSlider = this.container.querySelector('#topk');
         const topPSlider = this.container.querySelector('#topP');
         const promptArea = this.container.querySelector('#systemPrompt')
+        const maxTokensSlider = this.container.querySelector('#maxTokens')
 
         //Slider Temperature
         tempSlider.addEventListener('input', (e) => {
@@ -59,6 +67,12 @@ export class ParameterPanel {
             this.config.topP = parseFloat(e.target.value);
             this.container.querySelector('#topPValue').textContent = e.target.value;
         });
+
+        //Slider MaxTokens
+        maxTokensSlider.addEventListener('input', (e)=>{
+            this.config.maxTokens = parseInt(e.target.value);
+            this.container.querySelector('#maxTokensValue').textContent = e.target.value;
+        })
 
         promptArea.addEventListener('change', (e)=>{
             this.config.systemPrompt = e.target.value;
