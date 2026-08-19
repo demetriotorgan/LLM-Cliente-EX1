@@ -77,8 +77,6 @@ export class ParameterPanel {
         promptArea.addEventListener('change', (e)=>{
             this.config.systemPrompt = e.target.value;
         })
-
-
     }
 
     //Se a config mudar por codigo a UI atualiza

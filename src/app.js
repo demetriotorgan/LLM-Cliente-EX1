@@ -11,9 +11,15 @@ let isGenerating = false;
 
 // const provider = new MockProvider();
 const provider = new GeminiProvider(CONFIG.GEMINI_API_KEY);
-// provider.listModels();
+const listModels = await provider.listModels();
+console.log(listModels);
 
 let session = new ChatSession(provider);
+console.log("Sessão inicial:", session);
+console.log(
+    "Histórico inicial:",
+    session.getHistory().getMessages()
+);
 createParameterPanel(session);
 
 button.addEventListener('click', async () => {
@@ -43,6 +49,10 @@ button.addEventListener('click', async () => {
         response.textContent = "Erro ao gerar resposta.";
         console.error(error);
     } finally {
+        console.log(
+        "Histórico:",
+        session.getHistory().getMessages()
+    );
         isGenerating = false;
         ui.update(isGenerating);
         ui.setGenerating(false);

@@ -6,19 +6,27 @@ import { LLMProvider } from "./LLMProvider.js";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 export class GeminiProvider extends LLMProvider {
-    constructor(apiKey) {
+    constructor(apiKey, defaultModel = "gemini-3-flash-preview") {
         super();
         this.apiKey = apiKey;
+        this.defaultModel = defaultModel;
         this.genAI = new GoogleGenerativeAI(apiKey);
+    }
+
+    //Método auxiliar para evitar duplicação de inicialização do modelo
+    privateGetModel(config) {
+        const systemInstruction = toGeminiSystemInstruction(config);
+        const modelName = config?.model || this.defaultModel;
+
+        return this.genAI.getGenerativeModel({
+            model: modelName,
+            systemInstruction
+        });
     }
 
     async sendMessage(message, config) {
         try {
-            const systemInstruction = toGeminiSystemInstruction(config);
-            const model = this.genAI.getGenerativeModel({
-                model: "gemini-flash-latest",
-                systemInstruction
-            });
+            const model = this.privateGetModel(config);
             const generationConfig = toGeminiGenerationConfig(config);
             const contents = toGeminiContents(message);
 
@@ -26,10 +34,10 @@ export class GeminiProvider extends LLMProvider {
                 contents,
                 generationConfig
             });
-            
+
             return result.response.text();
         } catch (error) {
-            console.error(error);
+            console.error("Erro em GeminiProvider.sendMessage:", error);
             console.error(error.message);
             console.error(error.stack);
             throw error;
@@ -37,32 +45,38 @@ export class GeminiProvider extends LLMProvider {
     };
 
     async *streamMessage(message, config) {
-        const systemInstruction = toGeminiSystemInstruction(config);
-        const model = this.genAI.getGenerativeModel({
-            model: "gemini-flash-latest",
-            systemInstruction
-        });
-        const generationConfig = toGeminiGenerationConfig(config);
-        const contents = toGeminiContents(message);
+        try {
+            const model = this.privateGetModel(config);
+            const generationConfig = toGeminiGenerationConfig(config);
+            const contents = toGeminiContents(message);
 
-        console.log('Configuração recebida no GeminiProvider:', config);
-        const result =
-            await model.generateContentStream({
+            console.log('Configuração recebida no GeminiProvider:', config);
+
+            const result = await model.generateContentStream({
                 contents,
                 generationConfig
             });
-        for await (const chunk of result.stream) {
-            yield chunk.text();
+
+            for await (const chunk of result.stream) {
+                yield chunk.text();
+            }
+        } catch (error) {
+            console.error("Erro em GeminiProvider.streamMessage:", error);
+            console.error(error.message);
+            console.error(error.stack);
+            throw error;
         }
     }
 
     async listModels() {
-        const response =
-            await fetch(
+        try {
+            const response = await fetch(
                 `https://generativelanguage.googleapis.com/v1beta/models?key=${this.apiKey}`
             );
-        const data =
-            await response.json();
-        console.log(data);
+            return await response.json();
+        } catch (error) {
+            console.error("Erro ao listar modelos:", error);
+            throw error;
+        }
     };
 }
