@@ -29,7 +29,8 @@ export class ChatSession {
         );
 
         this.history.addMessage(userMessage);
-        const response = await this.provider.sendMessage(message, this.config);
+
+        const response = await this.provider.sendMessage(this.history, this.config);
 
         const assistantMessage = new Message("assistant", response);
         this.history.addMessage(assistantMessage);
@@ -46,7 +47,7 @@ export class ChatSession {
         let response = "";
 
         for await(
-            const chunck of this.provider.streamMessage(message, this.config)
+            const chunck of this.provider.streamMessage(this.history, this.config)
         ){
             response += chunck;
             yield chunck

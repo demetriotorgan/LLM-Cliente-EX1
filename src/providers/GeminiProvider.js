@@ -24,11 +24,11 @@ export class GeminiProvider extends LLMProvider {
         });
     }
 
-    async sendMessage(message, config) {
+    async sendMessage(history, config) {
         try {
             const model = this.privateGetModel(config);
             const generationConfig = toGeminiGenerationConfig(config);
-            const contents = toGeminiContents(message);
+            const contents = toGeminiContents(history);
 
             const result = await model.generateContent({
                 contents,
@@ -44,11 +44,11 @@ export class GeminiProvider extends LLMProvider {
         }
     };
 
-    async *streamMessage(message, config) {
+    async *streamMessage(history, config) {
         try {
             const model = this.privateGetModel(config);
             const generationConfig = toGeminiGenerationConfig(config);
-            const contents = toGeminiContents(message);
+            const contents = toGeminiContents(history);
 
             console.log('Configuração recebida no GeminiProvider:', config);
 
