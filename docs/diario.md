@@ -24,6 +24,33 @@ Em 2026-12-28 o projeto foi retomado com três objetivos, nesta ordem:
 **debugar** por que o Gemini tinha parado de responder, **congelar** a
 versão JavaScript como baseline e **reescrever e ampliar em TypeScript**.
 
+### A ideia original: a central telefônica
+
+Nas palavras do Demetrio, registradas em 2026-12-28: imagine várias
+cidades, cada uma com uma linha telefônica diferente para se comunicar. Em
+vez de construir uma rede telefônica única para cada cidade, cria-se uma
+central telefônica onde as cidades se conectam, e dela se puxa uma única
+linha, pela qual se pode falar com qualquer cidade sem construir uma rede
+individual para cada uma.
+
+É essa a ideia original do projeto, um estudo em modo raiz que simula uma
+espécie de OpenRouter: começar pelo Gemini, depois implementar o provider
+do Groq, e adaptar todos os providers para falar uma mesma língua. O mapa
+da metáfora no código: as cidades são os providers; cada linha diferente é
+o dialeto de cada API (formato de histórico, parâmetros, streaming, SDK);
+a central é este cliente, com o `LLMProvider` como padrão de tomada e os
+adapters como tradutores de cada linha; e a única linha puxada é o
+`ChatSession` com a interface, que fala uma língua só sem saber qual
+cidade está do outro lado.
+
+O embrião ficou refletido no código da baseline: a central existe, uma
+cidade está conectada e funcionando (Gemini) e há um ramal de teste
+(`MockProvider`). O que falta para virar central de verdade é o trabalho da
+reescrita: o padrão de tomada garantido pelo contrato tipado, a segunda
+cidade conectada (Groq) provando que a central aguenta mais de uma linha,
+e, mais adiante, as funções de operadora — escolher rota, trocar de
+cidade se uma linha cair e registrar custo e duração de cada chamada.
+
 ### O diagnóstico: o projeto não estava quebrado
 
 A investigação, feita rodando a aplicação localmente e lendo o erro real do
